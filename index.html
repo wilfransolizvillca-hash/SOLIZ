@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLIZ - Tu Bóveda Tecnológica</title>
+    <style>
+        /* --- ESTILOS GENERALES Y FONDO TECNOLÓGICO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #050510;
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Fondo Animado de Tecnología */
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: linear-gradient(45deg, #091520, #0f3047, #14213d);
+            background-size: 400% 400%;
+            animation: GradientBG 15s ease infinite;
+        }
+
+        .tech-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 242, 254, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 242, 254, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes GradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes moveGrid {
+            from { transform: translateY(0); }
+            to { transform: translateY(50px); }
+        }
+
+        /* --- COPA DEL MUNDO FLOTANTE --- */
+        .world-cup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: auto;
+            z-index: -2;
+            opacity: 0.15;
+            filter: drop-shadow(0 0 20px #ffd700);
+            animation: floatCup 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatCup {
+            0%, 100% { transform: translate(-50%, -52%) rotate(0deg); }
+            50% { transform: translate(-50%, -48%) rotate(3deg); }
+        }
+
+        /* --- BALONES REBOTANDO --- */
+        .ball {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg') no-repeat center;
+            background-size: contain;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- DISEÑO DE LOGO "SOLIZ" --- */
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            border: 3px solid #ffffff;
+            font-size: 35px;
+            font-weight: 900;
+            color: #050510;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            animation: pulseLogo 3s infinite alternate;
+        }
+
+        @keyframes pulseLogo {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+            100% { transform: scale(1.08); box-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin-top: 10px;
+        }
+
+        /* --- PANTALLA DE REGISTRO / LOGIN --- */
+        .auth-container {
+            background: rgba(10, 10, 25, 0.9);
+            border: 1px solid #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .auth-tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .auth-tab {
+            background: none;
+            border: none;
+            color: #a0aec0;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .auth-tab.active {
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #a0aec0;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #ffd700, #ffa500);
+            border: none;
+            border-radius: 8px;
+            color: #0a0a16;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* --- PANEL PRINCIPAL (DASHBOARD) --- */
+        .app-container {
+            display: none;
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(10, 10, 25, 0.9);
+            border: 1px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        /* Cabecera de Perfil */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffd700;
+            background: #1a1a3a;
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #ffd700;
+            color: #0a0a16;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .avatar-edit input {
+            display: none;
+        }
+
+        /* Sección de Carpetas */
+        .section-title {
+            color: #ffd700;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .folder-creator {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .folder-creator input {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: white;
+        }
+
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .folder-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .folder-card:hover, .folder-card.active {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .folder-icon {
+            font-size: 40px;
+            color: #ffe066;
+            margin-bottom: 8px;
+        }
+
+        /* Galería de archivos */
+        .media-upload-zone {
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .media-upload-zone:hover {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .media-card {
+            background: #13132b;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .media-card img, .media-card video {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media-actions {
+            padding: 10px;
+            background: #1a1a3a;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-view {
+            flex: 2;
+            padding: 8px;
+            background: #00f2fe;
+            color: #0a0a16;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .btn-delete {
+            flex: 1;
+            padding: 8px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .btn-view:hover { background: #4facfe; }
+        .btn-delete:hover { background: #bd2130; }
+
+        /* --- VISOR MODAL EN PANTALLA COMPLETA --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #modal-content-placeholder {
+            width: 90%;
+            height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Imagen/Video real sin recortes */
+        .modal-content-media {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            border-radius: 8px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-download { background: #28a745; color: white; }
+        .btn-share { background: #007bff; color: white; }
+        .btn-close { background: #dc3545; color: white; }
+
+        /* --- RESPONSIVIDAD --- */
+        @media (max-width: 768px) {
+            body {
+                align-items: flex-start;
+            }
+            .app-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .folder-creator {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tech-bg">
+        <div class="tech-grid"></div>
+    </div>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/FIFA_World_Cup_Trophy.png" alt="Copa del Mundo" class="world-cup">
+
+    <div class="ball" id="ball1"></div>
+    <div class="ball" id="ball2"></div>
+    <div class="ball" id="ball3"></div>
+    <div class="ball" id="ball4"></div>
+
+    <div class="auth-container" id="auth-box">
+        
+        <div class="logo-container">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">SOLIZ</div>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('register')">Registrarse</button>
+            <button class="auth-tab" onclick="switchTab('login')">Iniciar Sesión</button>
+        </div>
+
+        <div id="register-form" class="auth-form active">
+            <div class="input-group">
+                <label for="reg-username">Nombre de Usuario</label>
+                <input type="text" id="reg-username" placeholder="Elige un nombre...">
+            </div>
+            <div class="input-group">
+                <label for="reg-password">Contraseña</label>
+                <input type="password" id="reg-password" placeholder="Crea tu contraseña...">
+            </div>
+            <button class="btn" onclick="handleRegister()">Registrar Usuario</button>
+        </div>
+
+        <div id="login-form" class="auth-form">
+            <div class="input-group">
+                <label for="login-username">Usuario</label>
+                <input type="text" id="login-username" placeholder="Tu nombre de usuario...">
+            </div>
+            <div class="input-group">
+                <label for="login-password">Contraseña</label>
+                <input type="password" id="login-password" placeholder="Escribe tu contraseña...">
+            </div>
+            <button class="btn" onclick="handleLogin()">Entrar</button>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-box">
+        
+        <div class="profile-header">
+            <div class="profile-info">
+                <div style="font-weight: 900; color: #ffd700; font-size: 20px; letter-spacing: 2px; margin-right: 15px;">
+                    SOLIZ 🏆
+                </div>
+                <div class="avatar-container">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=tech" alt="Avatar" class="profile-pic" id="profile-img">
+                    <label class="avatar-edit">
+                        ✏️
+                        <input type="file" id="avatar-input" accept="image/*" onchange="changeProfilePic(event)">
+                    </label>
+                </div>
+                <div>
+                    <h3 id="user-display-name">Usuario</h3>
+                    <p style="color: #ffd700; font-size: 12px;">Estado: Nube Privada Activa 💾⚽</p>
+                </div>
+            </div>
+            <button class="btn" style="width: auto; background: #dc3545; color: white;" onclick="logout()">Cerrar Sesión</button>
+        </div>
+
+        <h3 class="section-title">Tus Carpetas</h3>
+        <div class="folder-creator">
+            <input type="text" id="new-folder-name" placeholder="Nombre de la nueva carpeta...">
+            <button class="btn" style="width: auto; margin: 0;" onclick="createFolder()">+ Crear Carpeta</button>
+        </div>
+        
+        <div class="folder-grid" id="folders-container">
+            </div>
+
+        <div id="media-section" style="display: none;">
+            <h3 class="section-title">Archivos en: <span id="current-folder-title" style="color: #ffffff;">Ninguna</span></h3>
+            
+            <div class="media-upload-zone" onclick="document.getElementById('file-input').click()">
+                <p>💻 Haz clic aquí para subir una Imagen o Video</p>
+                <input type="file" id="file-input" accept="image/*,video/*" style="display: none;" onchange="uploadMedia(event)">
+            </div>
+
+            <div class="gallery-grid" id="gallery-container">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal" id="media-modal">
+        <div id="modal-content-placeholder">
+            </div>
+        <div class="modal-buttons">
+            <button class="btn-modal btn-download" onclick="downloadCurrentFile()">📥 Descargar</button>
+            <button class="btn-modal btn-share" onclick="shareCurrentFile()">🔗 Compartir</button>
+            <button class="btn-modal btn-close" onclick="closeModal()">❌ Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // --- ANIMACIÓN DE 4 BALONES REBOTANDO ---
+        const balls = [
+            { id: 'ball1', x: 100, y: 100, dx: 2, dy: 3 },
+            { id: 'ball2', x: 200, y: 300, dx: -3, dy: 2 },
+            { id: 'ball3', x: 300, y: 150, dx: 3, dy: -2 },
+            { id: 'ball4', x: 400, y: 400, dx: -2, dy: -3 }
+        ];
+
+        function animateBalls() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            balls.forEach(ball => {
+                const element = document.getElementById(ball.id);
+                ball.x += ball.dx;
+                ball.y += ball.dy;
+
+                if (ball.x <= 0 || ball.x >= width - 50) ball.dx *= -1;
+                if (ball.y <= 0 || ball.y >= height - 50) ball.dy *= -1;
+
+                element.style.left = ball.x + 'px';
+                element.style.top = ball.y + 'px';
+            });
+
+            requestAnimationFrame(animateBalls);
+        }
+        animateBalls();
+
+        // --- BASE DE DATOS LOCAL ULTRA-PERSISTENTE (INDEXEDDB) ---
+        let db;
+        let currentUser = null;
+        let userData = null;
+        let activeFolder = null;
+        let currentModalFile = null;
+
+        // Nombre de base de datos específico para SOLIZ
+        const request = indexedDB.open("SolizVaultDB", 1);
+
+        request.onupgradeneeded = function(e) {
+            db = e.target.result;
+            db.createObjectStore("users", { keyPath: "username" });
+        };
+
+        request.onsuccess = function(e) {
+            db = e.target.result;
+        };
+
+        request.onerror = function() {
+            alert("Error al iniciar la base de datos de SOLIZ.");
+        };
+
+        // --- SISTEMA DE LOGS Y AUTENTICACIÓN ---
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const regForm = document.getElementById('register-form');
+            const loginForm = document.getElementById('login-form');
+
+            if (tab === 'register') {
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+                regForm.classList.add('active');
+                loginForm.classList.remove('active');
+            } else {
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+                regForm.classList.remove('active');
+                loginForm.classList.add('active');
+            }
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('reg-username').value.trim().toLowerCase();
+            const pass = document.getElementById('reg-password').value.trim();
+
+            if (!name || !pass) {
+                alert("⚠️ Por favor completa el usuario y contraseña.");
+                return;
+            }
+
+            const transaction = db.transaction(["users"], "readwrite");
+            const store = transaction.objectStore("users");
+            const getRequest = store.get(name);
+
+            getRequest.onsuccess = function() {
+                if (getRequest.result) {
+                    alert("⚠️ Este usuario ya está registrado en SOLIZ.");
+                } else {
+                    const newUser = {
+                        username: name,
+                        password: pass,
+                        profilePic: "https://api.dicebear.com/7.x/bottts/svg?seed=" + name,
+                        folders: { "Mis Imágenes": [] }
+                    };
+                    store.add(newUser);
+                    alert("✅ ¡Cuenta SOLIZ creada! Por favor inicia sesión.");
+                    document.getElementById('reg-username').value = '';
+                    document.getElementById('reg-password').value = '';
+                    switchTab('login');
+                }
+            };
+        }
+
+        function handleLogin() {
+            const name = document.getElementById('login-username').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value.trim();
+
+            if (!name || !pass) {
+                alert("⚠️ Por favor escribe tu usuario y contraseña.");
+                return;
+            }
+
+            const transaction = db.transaction(["users"], "readonly");
+            const store = transaction.objectStore("users");
+            const getRequest = store.get(name);
+
+            getRequest.onsuccess = function() {
+                const user = getRequest.result;
+                if (user && user.password === pass) {
+                    currentUser = name;
+                    userData = user;
+                    
+                    document.getElementById('user-display-name').textContent = name.toUpperCase();
+                    document.getElementById('profile-img').src = userData.profilePic;
+                    
+                    document.getElementById('auth-box').style.display = 'none';
+                    document.getElementById('app-box').style.display = 'block';
+
+                    renderFolders();
+                } else {
+                    alert("❌ Credenciales incorrectas. Verifica tus datos de acceso.");
+                }
+            };
+        }
+
+        function saveUserData() {
+            if (!currentUser || !userData) return;
+            const transaction = db.transaction(["users"], "readwrite");
+            const store = transaction.objectStore("users");
+            store.put(userData);
+        }
+
+        function logout() {
+            currentUser = null;
+            userData = null;
+            activeFolder = null;
+            document.getElementById('auth-box').style.display = 'block';
+            document.getElementById('app-box').style.display = 'none';
+            document.getElementById('media-section').style.display = 'none';
+            switchTab('login');
+        }
+
+        function changeProfilePic(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-img').src = e.target.result;
+                    userData.profilePic = e.target.result;
+                    saveUserData();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- SISTEMA DE CARPETAS ---
+        function createFolder() {
+            const folderInput = document.getElementById('new-folder-name');
+            const name = folderInput.value.trim();
+            if (!name) return;
+
+            if (userData.folders[name]) {
+                alert("⚠️ Esta carpeta ya existe.");
+                return;
+            }
+
+            userData.folders[name] = [];
+            folderInput.value = '';
+            saveUserData();
+            renderFolders();
+        }
+
+        function renderFolders() {
+            const container = document.getElementById('folders-container');
+            container.innerHTML = '';
+
+            for (let folderName in userData.folders) {
+                const folderCard = document.createElement('div');
+                folderCard.className = `folder-card ${activeFolder === folderName ? 'active' : ''}`;
+                folderCard.onclick = () => selectFolder(folderName);
+                folderCard.innerHTML = `
+                    <div class="folder-icon">📁</div>
+                    <div style="font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${folderName}</div>
+                    <div style="font-size: 11px; color: #a0aec0; margin-top: 5px;">${userData.folders[folderName].length} archivos</div>
+                `;
+                container.appendChild(folderCard);
+            }
+        }
+
+        function selectFolder(name) {
+            activeFolder = name;
+            document.getElementById('media-section').style.display = 'block';
+            document.getElementById('current-folder-title').textContent = name;
+            renderFolders();
+            renderGallery();
+        }
+
+        // --- CARGAR, ELIMINAR Y VER ARCHIVOS ---
+        function uploadMedia(event) {
+            const file = event.target.files[0];
+            if (!file || !activeFolder) return;
+
+            const fileType = file.type.split('/')[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                userData.folders[activeFolder].push({
+                    type: fileType,
+                    src: e.target.result,
+                    name: file.name
+                });
+                saveUserData();
+                renderGallery();
+                renderFolders();
+            }
+            reader.readAsDataURL(file);
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = '';
+            if (!activeFolder || !userData.folders[activeFolder]) return;
+
+            userData.folders[activeFolder].forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'media-card';
+
+                let previewHTML = '';
+                if (item.type === 'image') {
+                    previewHTML = `<img src="${item.src}" alt="Imagen">`;
+                } else {
+                    previewHTML = `<video src="${item.src}"></video>`;
+                }
+
+                card.innerHTML = `
+                    ${previewHTML}
+                    <div class="media-actions">
+                        <button class="btn-view" onclick="openModal('${activeFolder}', ${index})">👁️ Ver</button>
+                        <button class="btn-delete" onclick="deleteFile('${activeFolder}', ${index})">🗑️</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteFile(folderName, index) {
+            if (confirm("¿Estás seguro de que deseas eliminar este archivo de tu cuenta SOLIZ?")) {
+                userData.folders[folderName].splice(index, 1);
+                saveUserData();
+                renderGallery();
+                renderFolders();
+            }
+        }
+
+        // --- MODAL DE PANTALLA COMPLETA ---
+        function openModal(folderName, index) {
+            const item = userData.folders[folderName][index];
+            currentModalFile = item;
+
+            const placeholder = document.getElementById('modal-content-placeholder');
+            placeholder.innerHTML = '';
+
+            if (item.type === 'image') {
+                placeholder.innerHTML = `<img src="${item.src}" class="modal-content-media" alt="Completa">`;
+            } else {
+                placeholder.innerHTML = `<video src="${item.src}" class="modal-content-media" controls autoplay></video>`;
+            }
+
+            document.getElementById('media-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('media-modal').style.display = 'none';
+        }
+
+        function downloadCurrentFile() {
+            if (!currentModalFile) return;
+            const a = document.createElement('a');
+            a.href = currentModalFile.src;
+            a.download = currentModalFile.name || 'soliz-archivo';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        async function shareCurrentFile() {
+            if (!currentModalFile) return;
+
+            if (navigator.share) {
+                try {
+                    const res = await fetch(currentModalFile.src);
+                    const blob = await res.blob();
+                    const file = new File([blob], currentModalFile.name || "soliz-archivo.png", { type: blob.type });
+
+                    await navigator.share({
+                        files: [file],
+                        title: 'Mira mi archivo en SOLIZ 🏆',
+                        text: 'Compartido desde mi nube personal SOLIZ.'
+                    });
+                } catch (err) {
+                    copyToClipboard(currentModalFile.src);
+                }
+            } else {
+                copyToClipboard(currentModalFile.src);
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("📋 ¡Enlace/Base64 copiado! Ya puedes pegarlo.");
+            }).catch(() => {
+                alert("Error al copiar.");
+            });
+        }
+    </script>
+</body>
+</html>
